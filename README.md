@@ -4,29 +4,30 @@
 
 ローカルフォルダーや SMB 2/3 の共有をライブラリに登録し、ZIP / CBZ / RAR / CBR の書庫を読み取り専用で閲覧できます。ライブラリ検索、読書位置の保存、前回の書庫からの再開にも対応しています。
 
-> V1.0.5 は Ubuntu 26.04 amd64 向けです。別の Ubuntu バージョンや CPU アーキテクチャでの動作は確認していません。
+> V1.0.6 は Ubuntu 26.04 amd64 向けです。別の Ubuntu バージョンや CPU アーキテクチャでの動作は確認していません。
 
 ## 主な機能
 
 - ZIP / CBZ をローカルまたは SMB 共有から閲覧
 - RAR / CBR をローカルから閲覧（RAR5 ソリッド書庫など、一部形式には制限があります）
-- 単ページ・見開き表示、右綴じ・左綴じ、ページ移動と進捗表示
+- 単ページ・見開き表示、画面中央への画像配置、右綴じ・左綴じ、ページ移動と進捗表示
 - 見開き時は綴じ方向に合わせてページを配置し、表紙は単独表示
 - ライブラリの索引、検索、スキャン中止、登録場所の解除
 - 前回の書庫とページ位置の再開、書庫の続きを開く
 - 次ページの先読みと、見開き両ページ準備後の一括切替
 - 書庫や画像を開けない場合の診断メッセージ表示
 - PC ウィンドウ表示とタブレット全画面表示
+- タブレットの検索欄をタップすると、IBus/Mozcが利用可能な環境では日本語入力へ切替
 - 読書設定の保存。SMB パスワードは Linux Secret Service に保存し、SQLite には格納しません
 
 このアプリは書庫と共有を読み取り専用で扱います。元ファイルを編集・削除しません。Nextcloud / WebDAV、SMB 上の RAR / CBR 直接閲覧、暗号化書庫は未対応です。
 
 ## インストール
 
-GitHub Releases から `comicreader_1.0.5_amd64.deb` をダウンロードします。ダウンロード先のフォルダーで次を実行してください。既存バージョンの更新にも同じコマンドを使えます。
+GitHub Releases から `comicreader_1.0.6_amd64.deb` をダウンロードします。ダウンロード先のフォルダーで次を実行してください。既存バージョンの更新にも同じコマンドを使えます。
 
 ```sh
-sudo apt install ./comicreader_1.0.5_amd64.deb
+sudo apt install ./comicreader_1.0.6_amd64.deb
 ```
 
 アプリメニューから ComicReader を起動できます。端末からは `comicreader` で起動できます。初回起動後、ライブラリで「場所を追加」からローカルフォルダーまたは SMB 接続を登録してください。SMB のパスワード保存には Linux デスクトップの Secret Service が必要です。
@@ -81,8 +82,8 @@ python -m unittest discover -s tests
 
 ## English
 
-ComicReader is a comic reader for Ubuntu desktops and tablets. It browses local folders and SMB 2/3 shares, and reads ZIP, CBZ, RAR, and CBR archives in read-only mode. V1.0.5 targets Ubuntu 26.04 on amd64; other versions and architectures have not been verified.
+ComicReader is a comic reader for Ubuntu desktops and tablets. It browses local folders and SMB 2/3 shares, and reads ZIP, CBZ, RAR, and CBR archives in read-only mode. V1.0.6 targets Ubuntu 26.04 on amd64; other versions and architectures have not been verified.
 
 The reader includes single-page and spread modes, right-to-left and left-to-right binding, library indexing and search, reading progress, resume, and tablet full-screen mode. Local RAR/CBR support uses the bundled LGPL-2.1 `unar` helper. RAR5 solid archives and encrypted archives are not guaranteed or supported. SMB archive access currently supports ZIP/CBZ only. Nextcloud/WebDAV is deferred and has not been tested.
 
-Install or upgrade from the directory containing the downloaded package with `sudo apt install ./comicreader_1.0.5_amd64.deb`. Remove the application with `sudo apt remove comicreader`. Reading history, settings, and library indexes remain under `~/.local/share/ComicReader/`; remove that directory manually only when you intend to permanently erase them. Remove SMB locations in the app before uninstalling if their saved Secret Service credentials should also be deleted. See [Debian package notes](packaging/README-deb.md), [third-party notices](THIRD_PARTY_NOTICES.md), and the [MIT license](LICENSE). The app sends no telemetry.
+Install or upgrade from the directory containing the downloaded package with `sudo apt install ./comicreader_1.0.6_amd64.deb`. Remove the application with `sudo apt remove comicreader`. Reading history, settings, and library indexes remain under `~/.local/share/ComicReader/`; remove that directory manually only when you intend to permanently erase them. Remove SMB locations in the app before uninstalling if their saved Secret Service credentials should also be deleted. See [Debian package notes](packaging/README-deb.md), [third-party notices](THIRD_PARTY_NOTICES.md), and the [MIT license](LICENSE). The app sends no telemetry.

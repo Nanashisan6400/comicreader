@@ -1,17 +1,17 @@
 # Release publishing checklist
 
-## V1.0.5
+## V1.0.6
 
 - Repository: `Nanashisan6400/comicreader` (public)
-- Tag/release: `v1.0.5`
-- Debian package: `comicreader_1.0.5_amd64.deb`
-- SHA-256: `4fe6c29921f192a3db8d8d07182372fb64cad3b0a979771162db8967e2368ecf`
+- Tag/release: `v1.0.6`
+- Debian package: `comicreader_1.0.6_amd64.deb`
+- SHA-256: `9c7c03ee977631242ef145931b6a79889194a895099c8bc4fd2a201e09f4fb92`
 - Target: Ubuntu 26.04, amd64
 
-V1.0.5 fixes the two-buffer preloader so hidden pages decode before promotion. It also displays a dismissible diagnostic when an SMB archive or page cannot be opened. The README documents installation, upgrade, package removal, and optional user-data cleanup.
+V1.0.6 centers single pages and spreads when the viewport aspect ratio leaves unused space, including after window resizing. It only reports load errors for the page currently being shown, and selects the IBus Mozc Japanese engine when the tablet library search field is touched, when IBus is available.
 
-Publish the source tree and project documentation in the repository. Attach the `.deb` as a GitHub Release asset rather than putting build output in the source tree. Keep `LICENSE` and `THIRD_PARTY_NOTICES.md` with the release. The source for bundled LGPL components is under `app/vendor/rar/sources/`.
+Publish the source tree and project documentation in the repository. Attach the `.deb` and source archive to the GitHub Release. Keep `LICENSE` and `THIRD_PARTY_NOTICES.md` with the release. The source for bundled LGPL components is under `app/vendor/rar/sources/`.
 
 Before uploading, exclude local state and internal files: `.git`, `.venv`, `dist/`, `build/`, `*.egg-info`, Python caches, `.DS_Store`, local databases/logs, `.env*`, `AGENTS.md`, `HANDOFF.md`, `REQUIREMENTS.md`, and `docs/phase0-validation.md`. Do not upload comics, credentials, connection details, or user data.
 
-For a manual browser upload, update the public repository documentation/source archive, create the `v1.0.5` release, and attach the Debian package and source archive. Verify the release asset checksum against the value above after upload.
+For a manual browser upload, update the public repository documentation/source archive, create the `v1.0.6` release, and attach the Debian package and source archive. Verify the Debian release asset digest against the SHA-256 above after upload.

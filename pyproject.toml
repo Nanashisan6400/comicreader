@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "comicreader"
-version = "1.0.5"
+version = "1.0.6"
 description = "Ubuntu comic reader for local and SMB libraries"
 readme = "README.md"
 license = { file = "LICENSE" }

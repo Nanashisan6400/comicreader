@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.6 — 2026-11-29
+
+- Center single pages within the reader viewport when the image and screen aspect ratios differ.
+- Center spreads as a whole and keep them centered when the window is resized or switched to full screen.
+- Only show page-load errors for the frame currently being displayed; stale and prefetch failures no longer cover a successfully displayed page.
+- Select the IBus Mozc Japanese engine when touching the tablet library search field, if available.
+
 ## 1.0.5 — 2026-11-29
 
 - Fixed the hidden preloader so it decodes pages before the buffer is shown.
