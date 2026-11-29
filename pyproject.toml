@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comicreader"
+version = "1.0.3"
+description = "Ubuntu comic reader for local and SMB libraries"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = ["PySide6-Essentials>=6.6", "rarfile>=4.5", "smbprotocol>=1.16,<2", "keyring>=25.7,<26"]
+
+[project.scripts]
+comicreader = "app.main:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.ui" = ["*.qml"]
+"app" = [
+  "vendor/rar/x86_64/bin/unar",
+  "vendor/rar/x86_64/lib/*",
+  "vendor/rar/LICENSES/*",
+  "vendor/rar/sources/unar/1.10.8+ds1-9/*",
+]
+
+[tool.unittest]
+start-directory = "tests"
