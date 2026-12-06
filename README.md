@@ -6,6 +6,8 @@
 
 > V1.0.6 は Ubuntu 26.04 amd64 向けです。別の Ubuntu バージョンや CPU アーキテクチャでの動作は確認していません。
 
+macOS版のソースとビルド手順を公開しています。Apple M4 / macOS 27.2.1 (26B131)で合成CBZの画面表示を確認済みです。Qtのライセンス通知と同梱モジュールの整理が終わっていないため、現時点で`.app`は配布していません。RAR/CBRにも対応していません。進捗とビルド手順は [`platforms/macos/README.md`](platforms/macos/README.md) を参照してください。
+
 ## 主な機能
 
 - ZIP / CBZ をローカルまたは SMB 共有から閲覧
